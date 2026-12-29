@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islote</title>
+<style>
+  :root { color-scheme: dark; --fondo: #14102a; --panel: #1f1940; --linea: #3a3170; --texto: #f3f0ff; --suave: #a9a1d6; --acento: #f59b45; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.45 -apple-system, system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; display: grid; gap: 36px; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 15px; margin: 28px 0 10px; }
+  p { margin: 0; color: var(--suave); }
+  a { color: var(--acento); }
+  .movil { border: 9px solid #06040f; border-bottom: 0; border-radius: 52px 52px 0 0; height: 400px; padding-top: 12px; position: relative;
+    background: linear-gradient(#5b4bd6, #b05bbd 60%, #f0996a); -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .isla { display: block; margin: 0 auto; background: #000; border-radius: 19px; width: 230px; height: 37px; }
+  .abierta { display: block; margin: 70px auto 0; background: #000; border-radius: 34px; width: calc(100% - 24px); height: 100px; }
+  .nota { text-align: center; font-size: 13px; color: #fff; margin-top: 10px; }
+  .mascotas { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+  button { font: inherit; color: inherit; cursor: pointer; background: var(--panel); border: 2px solid transparent; border-radius: 16px; }
+  button:hover { border-color: var(--linea); }
+  button[aria-pressed=true] { border-color: var(--acento); }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .mascotas button { padding: 14px 8px 12px; display: grid; justify-items: center; gap: 2px; }
+  .mascotas canvas { width: 80px; height: 64px; image-rendering: pixelated; margin-bottom: 6px; }
+  .mascotas small { color: var(--suave); }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fila button { padding: 9px 16px; border-radius: 99px; }
+  @media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .movil { height: 330px; } .abierta { margin-top: 40px; } }
+</style>
+</head>
+<body>
+<main>
+  <section aria-label="Vista previa">
+    <div class="movil">
+      <canvas class="isla" id="isla"></canvas>
+      <canvas class="abierta" id="abierta"></canvas>
+      <div class="nota">Así se ve al mantenerla pulsada</div>
+    </div>
+  </section>
+  <section>
+    <h1>Islote</h1>
+    <p>Elige una mascota y mira cómo vive en la isla del iPhone. <a href="./guia.html">Cómo ponerla en el tuyo</a></p>
+    <h2>Mascota</h2><div class="mascotas" id="mascotas"></div>
+    <h2>Movimiento</h2><div class="fila" id="movimiento"></div>
+    <h2>Velocidad</h2><div class="fila" id="ritmo"></div>
+  </section>
+</main>
+<script src="datos.js"></script>
+<script>
+const { mascotas, escenas } = ISLOTE;
+const el = { mascota: "miga", movimiento: "corretea", ritmo: "6" };
+const hechos = {};
+function cuadro(m, nombre) {
+  const clave = m.id + nombre;
+  if (hechos[clave]) return hechos[clave];
+  const c = document.createElement("canvas"); c.width = m.ancho; c.height = m.alto;
+  const g = c.getContext("2d"), px = m.cuadros[nombre.slice(0, -1)][+nombre.slice(-1)];
+  [...px].forEach((h, i) => { const v = parseInt(h, 16); if (v) { g.fillStyle = "#" + m.paleta[v - 1]; g.fillRect(i % m.ancho, Math.floor(i / m.ancho), 1, 1); } });
+  return hechos[clave] = c;
+}
+function preparar(lienzo) {
+  const d = Math.max(1, Math.round(devicePixelRatio)), w = lienzo.clientWidth, h = lienzo.clientHeight;
+  if (lienzo.width !== w * d || lienzo.height !== h * d) { lienzo.width = w * d; lienzo.height = h * d; }
+  const g = lienzo.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, w, h);
+  return g;
+}
+// Igual que en la app: la isla es un solo camino y la cámara, un paso más corto que la mascota.
+const LADO = 48, PASO = 8;
+function pintar(g, m, lugar, x, ancho, altoTotal, escala, t) {
+  const e = escenas[el.movimiento][el.ritmo][lugar === "grande" ? "grande" : "isla"], r = t % e.periodo, v = e.ventanas.find(v => v.d <= r && r < v.h);
+  if (!v) return;
+  const w = m.ancho * escala, h = m.alto * escala;
+  const camino = lugar === "grande" ? ancho : 2 * ancho + PASO, p = v.x * (camino - w) - (lugar === "derecha" ? ancho + PASO : 0);
+  g.save(); g.beginPath(); g.rect(x, 0, ancho, altoTotal); g.clip();
+  g.translate(x + p + w / 2, (altoTotal - h) / 2); if (v.v) g.scale(-1, 1);
+  g.drawImage(cuadro(m, v.c), -w / 2, 0, w, h); g.restore();
+}
+const isla = document.getElementById("isla"), abierta = document.getElementById("abierta");
+function paso() {
+  const m = mascotas.find(m => m.id === el.mascota), t = Date.now() / 1000;
+  let g = preparar(isla);
+  pintar(g, m, "izquierda", 8, LADO, 37, 4 / 3, t); pintar(g, m, "derecha", 222 - LADO, LADO, 37, 4 / 3, t);
+  g = preparar(abierta);
+  pintar(g, m, "grande", 16, abierta.clientWidth - 32, 100, 4, t);
+  requestAnimationFrame(paso);
+}
+function botones(id, clave, opciones, dentro) {
+  const caja = document.getElementById(id);
+  for (const [valor, texto] of opciones) {
+    const b = document.createElement("button"); b.type = "button";
+    dentro ? dentro(b, valor) : b.textContent = texto;
+    b.setAttribute("aria-pressed", el[clave] === valor);
+    b.onclick = () => { el[clave] = valor; for (const o of caja.children) o.setAttribute("aria-pressed", o === b); };
+    caja.append(b);
+  }
+}
+botones("mascotas", "mascota", mascotas.map(m => [m.id]), (b, id) => {
+  const m = mascotas.find(m => m.id === id), c = document.createElement("canvas"); c.width = m.ancho; c.height = m.alto;
+  c.getContext("2d").drawImage(cuadro(m, "quieto0"), 0, 0);
+  const n = document.createElement("strong"), a = document.createElement("small"); n.textContent = m.nombre; a.textContent = m.animal; b.append(c, n, a);
+});
+botones("movimiento", "movimiento", [["corretea", "Corretea"], ["sitio", "En el sitio"], ["descansa", "Duerme"]]);
+botones("ritmo", "ritmo", [["4", "Tranquila"], ["6", "Normal"], ["8", "Rápida"]]);
+paso();
+</script>
+</body>
+</html>

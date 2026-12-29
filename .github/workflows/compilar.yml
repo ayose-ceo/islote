@@ -1,0 +1,37 @@
+# Compila Islote en un Mac de GitHub y la publica, lista para SideStore.
+name: Compilar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: compilar
+jobs:
+  compilar:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      VERSION: 0.1.${{ github.run_number }}
+      BUILD: ${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar mascotas
+        run: python3 herramientas/generar.py
+      - name: Compilar sin firmar (SideStore la firma en el iPhone)
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Islote.xcodeproj -target Islote -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" OBJROOT="$PWD/build/obj" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Empaquetar
+        run: |
+          mkdir -p salida/Payload
+          cp -R build/Release-iphoneos/Islote.app salida/Payload/
+          test -d salida/Payload/Islote.app/PlugIns/IsloteWidget.appex
+          (cd salida && zip -qry Islote.ipa Payload)
+          python3 herramientas/publicar.py salida/Islote.ipa "$GITHUB_REPOSITORY" "v$VERSION" salida/fuente.json
+      - name: Publicar
+        run: gh release create "v$VERSION" salida/Islote.ipa salida/fuente.json --target "$GITHUB_SHA" --title "Islote $VERSION" --notes "Para instalarla con SideStore."

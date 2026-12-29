@@ -1,0 +1,16 @@
+[Unit]
+Description=Islote: mascotas de la isla del iPhone
+
+[Service]
+WorkingDirectory=%h/islote
+ExecStart=/usr/bin/python3 servidor.py 4920
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+MemoryHigh=48M
+MemoryMax=64M
+TasksMax=32
+
+[Install]
+WantedBy=default.target

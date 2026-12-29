@@ -1,0 +1,7 @@
+# Notas privadas: llevan direcciones del servidor
+AGENTS.md
+.DS_Store
+__pycache__/
+xcuserdata/
+build/
+salida/

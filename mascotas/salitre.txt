@@ -1,0 +1,65 @@
+nombre Salitre
+animal Cangrejo
+color R #FF5D55
+color D #C5343F
+color C #FFB59E
+color W #FFFFFF
+color E #2A1B33
+
+pieza cuerpo 4
+......WW....WW......
+......WE....WE......
+......RR....RR......
+....RRRRRRRRRRRR....
+...RRCRRRRRRRRCRR...
+...RRRRRREERRRRRR...
+...DRRRRRRRRRRRRD...
+....DDRRRRRRRRDD....
+
+pieza arriba 1
+RR.R............R.RR
+RRRR............RRRR
+.RR..............RR.
+.RR..............RR.
+..RR............RR..
+..RR............RR..
+...R............R...
+
+pieza abajo 4
+RR.R............R.RR
+RRRR............RRRR
+.RR..............RR.
+..RR............RR..
+..RR............RR..
+
+pieza a 12
+..DD.DDD....DDD.DD..
+.D...D........D...D.
+D...D..........D...D
+
+pieza b 12
+...DDDD......DDDD...
+..D..D........D..D..
+..D...D......D...D..
+
+pieza c 12
+....DDD......DDDD...
+...D.D........D.D...
+...D..D......D..D...
+
+pieza cerrados 4
+......RR....RR......
+......DD....DD......
+
+pieza z1 2
+................C...
+
+pieza z2 0
+...............CC...
+................C...
+................CC..
+
+corre cuerpo+arriba+a cuerpo+abajo+b cuerpo+arriba+c cuerpo+abajo+b
+salto 0 0 0 0
+quieto cuerpo+abajo+b cuerpo+arriba+b
+duerme cuerpo+abajo+b+cerrados+z1 cuerpo+abajo+b+cerrados+z2
