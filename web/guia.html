@@ -34,54 +34,45 @@
 <main>
   <a href="./index.html">Ver las mascotas</a>
   <h1>Pon Islote en tu iPhone</h1>
-  <p class="suave">Es gratis. Usamos SideStore, un programa no oficial que instala apps en el iPhone. El ordenador hace falta <b>una sola vez</b>, para poner SideStore; después, todo desde el iPhone. Marca cada paso: esta página lo recuerda.</p>
+  <p class="suave">Es gratis. Necesitas un iPhone con isla dinámica (el 15 la tiene), un cable y un ordenador, Mac o Windows, con un solo programa: iloader. Marca cada paso: esta página lo recuerda.</p>
 
-  <h2>1. Pon SideStore</h2>
-  <p class="suave">Solo la primera vez. Sirve un Mac o un PC con Windows, y no hace falta Xcode.</p>
+  <h2>1. Instala Islote</h2>
+  <p class="suave">En el ordenador.</p>
   <ol>
-    <li class="paso"><label><input type="checkbox" id="s-cuenta"><div><b class="t">Usa una cuenta de Apple secundaria</b><span>SideStore te pide correo y contraseña de Apple y no es de Apple. Vale una cuenta distinta de la de tu iPhone: crea una solo para esto en <a href="https://account.apple.com">account.apple.com</a>.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="s-iloader"><div><b class="t">Instala iloader en el ordenador</b><span>Descárgalo de <a href="https://iloader.app">iloader.app</a>. En Windows, instala antes iTunes.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="s-poner"><div><b class="t">Instala SideStore con el cable</b><span>Conecta el iPhone y pulsa <b>Confiar</b>. En iloader, entra con la cuenta secundaria, elige tu iPhone y pulsa <b>Install SideStore (Stable)</b>. Al acabar, ya puedes guardar el cable.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="s-confiar"><div><b class="t">Autorízalo en el iPhone</b><span>En <b>Ajustes &gt; General &gt; VPN y gestión de dispositivos</b>, pulsa la cuenta y confía en ella. Después activa <b>Ajustes &gt; Privacidad y seguridad &gt; Modo desarrollador</b>. El iPhone se reinicia.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="s-vpn"><div><b class="t">Prepara la VPN de SideStore</b><span>Instala <a href="https://apps.apple.com/app/wireguard/id1441195209">WireGuard</a>, descarga <a href="https://github.com/SideStore/SideStore/releases/download/0.3.1/SideStore.conf">este archivo</a> y ábrelo en WireGuard con <b>+</b> y <b>Crear desde archivo</b>. Enciéndela. iOS solo permite una VPN a la vez, así que <b>Tailscale se apagará</b>.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="s-entrar"><div><b class="t">Termina en SideStore</b><span>Ábrelo y ve a <b>Settings &gt; User Customizations</b>. Activa <b>EMProxy (WireGuard) Server</b> y pulsa <b>Restart Now</b>. Vuelve a abrirlo, entra con la cuenta secundaria y, en <b>My Apps</b>, pulsa el contador <b>7 DAYS</b>.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-iloader"><div><b class="t">Descarga iloader</b><span>Está en <a href="https://iloader.app">iloader.app</a>. En Windows, instala antes iTunes.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-ipa"><div><b class="t">Descarga Islote</b><span><a href="https://github.com/ayose-ceo/islote/releases/latest/download/Islote.ipa">Islote.ipa</a>. No hace falta abrir el archivo.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-cable"><div><b class="t">Conecta el iPhone con el cable</b><span>Desbloquéalo y pulsa <b>Confiar</b>.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-poner"><div><b class="t">Instálala con iloader</b><span>Entra con una cuenta de Apple, elige tu iPhone, pulsa <b>Import IPA</b> y escoge <b>Islote.ipa</b>. iloader no es de Apple: mejor usa una cuenta secundaria, que puedes crear en <a href="https://account.apple.com">account.apple.com</a>. Si pregunta por las extensiones, consérvalas: sin ellas la mascota no sale en la isla.</span></div></label></li>
   </ol>
-  <p class="suave">Si alguna pantalla ha cambiado, manda la <a href="https://docs.sidestore.io/docs/installation/install">guía oficial de SideStore</a>.</p>
 
-  <h2>2. Instala Islote</h2>
-  <p class="aviso" id="falta">Islote todavía no está publicada en GitHub. Cuando lo esté, aquí saldrá el botón para añadirla.</p>
+  <h2>2. Autorízala en el iPhone</h2>
+  <p class="suave">Solo la primera vez.</p>
   <ol>
-    <li class="paso"><label><input type="checkbox" id="i-fuente"><div><b class="t">Añade Islote a SideStore</b><span>Con wifi y la VPN de SideStore encendida, <a id="anadir">pulsa aquí desde el iPhone</a> y acepta.</span></div></label></li>
-    <li class="paso"><label><input type="checkbox" id="i-instalar"><div><b class="t">Instálala y conserva las extensiones</b><span>En SideStore, busca Islote e instálala. Si pregunta por las extensiones (<b>App Extensions</b>), elige <b>conservarlas</b>: sin ellas la mascota no sale en la isla.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-confiar"><div><b class="t">Confía en la app</b><span>En <b>Ajustes &gt; General &gt; VPN y gestión de dispositivos</b>, pulsa la cuenta que has usado y confía en ella.</span></div></label></li>
+    <li class="paso"><label><input type="checkbox" id="l-modo"><div><b class="t">Activa el modo desarrollador</b><span>Está al final de <b>Ajustes &gt; Privacidad y seguridad</b>. El iPhone se reinicia y te pide confirmarlo.</span></div></label></li>
   </ol>
 
   <h2>3. Suelta tu mascota</h2>
   <ol>
     <li class="paso"><label><input type="checkbox" id="soltar"><div><b class="t">Elige una y pulsa «Soltar en la isla»</b><span>Escoge también el movimiento y la velocidad. Si el iPhone pregunta por las actividades en directo, pulsa <b>Permitir</b>.</span></div></label></li>
     <li class="paso"><label><input type="checkbox" id="salir"><div><b class="t">Sal a la pantalla de inicio</b><span>Con Islote abierta la mascota no aparece: iOS la esconde. Al salir, ahí está. Mantén pulsada la isla para verla en grande.</span></div></label></li>
-    <li class="paso" id="catalogo" hidden><label><input type="checkbox" id="servidor"><div><b class="t">Conecta el catálogo (opcional)</b><span>En Islote, pulsa el botón del servidor y escribe <code id="direccion"></code>. Así llegan las mascotas nuevas sin reinstalar. Hace falta tener Tailscale encendido en ese momento, en lugar de la VPN de SideStore.</span></div></label></li>
+    <li class="paso" id="catalogo" hidden><label><input type="checkbox" id="servidor"><div><b class="t">Conecta el catálogo (opcional)</b><span>En Islote, pulsa el botón del servidor y escribe <code id="direccion"></code>. Así llegan las mascotas nuevas sin reinstalar. Hace falta tener Tailscale encendido en ese momento.</span></div></label></li>
   </ol>
 
   <h2>Cómo se comporta</h2>
   <details open><summary>Recorre la isla entera</summary><p>Con el movimiento <b>Corretea</b> va de punta a punta. En el centro está la cámara y ahí no se puede dibujar: la mascota pasa por detrás y asoma por el otro lado.</p></details>
   <details open><summary>Se esconde si otra app usa la isla</summary><p>Con música, una llamada o un temporizador, la mascota desaparece y vuelve sola al terminar. Puede quedar un circulito negro vacío, que pone iOS. Si te molesta, crea en Atajos una automatización al abrir tu app de música con la acción <b>Recoger mascota de la isla</b>.</p></details>
-  <details open><summary>Cada 7 días hay que renovarla</summary><p>Se hace en el iPhone: enciende la VPN de SideStore, ábrelo y, en <b>My Apps</b>, pulsa el contador de días de SideStore y el de Islote. Si dejas caducar SideStore, tendrás que volver a ponerlo con el ordenador.</p></details>
+  <details open><summary>Cada 7 días hay que renovarla</summary><p>Es un límite de Apple para las cuentas gratuitas. Conecta el cable y repite el paso de iloader con la misma cuenta, sin borrar antes la app para no perder tus mascotas.</p></details>
   <details open><summary>Cada 8 horas hay que volver a soltarla</summary><p>iOS la retira a las 8 horas. Para que vuelva sola, crea en Atajos una automatización por <b>hora del día</b>, con <b>Ejecutar inmediatamente</b> y la acción <b>Soltar mascota en la isla</b>.</p></details>
 
   <h2>Si algo falla</h2>
   <details><summary>La app se abre, pero no hay mascota en la isla</summary><p>Sal de la app: mientras está abierta, iOS la esconde. Si sigue sin verse, mira en <b>Ajustes &gt; Apps &gt; Islote</b> que las actividades en directo estén activadas.</p></details>
   <details><summary>La isla sale vacía o la mascota no se mueve</summary><p>Elige la velocidad <b>Tranquila</b> y vuelve a soltarla. Si sigue igual, es un fallo de la app: apunta qué mascota y qué movimiento eran.</p></details>
-  <details><summary>SideStore no consigue instalar o renovar</summary><p>Comprueba que tienes wifi, no solo datos, y que está encendida la VPN de SideStore y no Tailscale. Si has actualizado el iPhone, puede hacer falta repetir el emparejamiento con el ordenador.</p></details>
-  <details><summary>Dice que has llegado al límite de apps</summary><p>Con una cuenta gratuita solo caben tres apps instaladas así, contando SideStore.</p></details>
+  <details><summary>iloader no encuentra el iPhone</summary><p>Desbloquéalo, acepta <b>Confiar</b> y prueba otro cable: algunos solo cargan. En Windows, comprueba que iTunes está instalado.</p></details>
+  <details><summary>Dice que has llegado al límite de apps</summary><p>Con una cuenta gratuita solo caben tres apps instaladas así.</p></details>
 
 </main>
 <script>
-// Repositorio público de GitHub, como "usuario/islote". Vacío mientras no exista.
-const REPO = "";
-if (REPO) {
-  document.getElementById("anadir").href = "sidestore://source?url=" + encodeURIComponent(`https://github.com/${REPO}/releases/latest/download/fuente.json`);
-  document.getElementById("falta").hidden = true;
-}
 if (location.protocol === "https:") {
   document.getElementById("direccion").textContent = location.origin;
   document.getElementById("catalogo").hidden = false;
