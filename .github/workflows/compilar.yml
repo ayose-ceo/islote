@@ -9,7 +9,7 @@ permissions:
 concurrency: compilar
 jobs:
   compilar:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 30
     env:
       VERSION: 0.1.${{ github.run_number }}
